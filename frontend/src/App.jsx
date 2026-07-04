@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { useState } from "react";
 
 import Navbar from "./components/layout/Navbar";
 
@@ -8,19 +9,43 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 
 function App() {
-  return (
-    <>
-      {/* NAVBAR ALWAYS SHOWS */}
-      <Navbar />
+  const [darkMode, setDarkMode] = useState(false);
 
-      {/* PAGE ROUTES */}
+  return (
+    <div
+      className={`min-h-screen transition-all duration-300 ${
+        darkMode
+          ? "bg-gray-900 text-white"
+          : "bg-gray-100 text-black"
+      }`}
+    >
+      <Navbar
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+      />
+
       <Routes>
-        <Route path="/" element={<ResumeUpload />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+        <Route
+          path="/"
+          element={<ResumeUpload darkMode={darkMode} />}
+        />
+
+        <Route
+          path="/dashboard"
+          element={<Dashboard darkMode={darkMode} />}
+        />
+
+        <Route
+          path="/login"
+          element={<Login darkMode={darkMode} />}
+        />
+
+        <Route
+          path="/signup"
+          element={<Signup darkMode={darkMode} />}
+        />
       </Routes>
-    </>
+    </div>
   );
 }
 
